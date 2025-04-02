@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-hans">
+  <%= render 'base/head' %>
+  <body>
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Header -->
+      <%= render 'base/header' %>
+      <!-- /Header -->
+
+      <!-- Sidebar -->
+      <%= render 'base/sidebar' %>
+      <!-- /Sidebar -->
+
+      <!-- Page Wrapper -->
+      <div class="page-wrapper">
+          <%= yield %>
+      </div>
+      <!-- /Page Wrapper -->
+      <div class="notification-box">
+        <%= render 'base/notification-box' %>
+      </div>
+    </div>
+    <div class="sidebar-overlay" data-reff=""></div>
+    <!-- /Main Wrapper -->
+    <%= render 'base/script' %>
+  </body>
+</html>

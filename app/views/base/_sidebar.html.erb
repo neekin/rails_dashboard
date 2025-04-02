@@ -1,0 +1,179 @@
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-inner slimscroll">
+    <div id="sidebar-menu" class="sidebar-menu">
+      <ul>
+        <% sidebar_menu.each do |section| %>
+          <% if section[:type] == "title" %>
+            <li class="menu-title"><%= section[:name] %></li>
+          <% elsif section[:items] %>
+            <li class="submenu">
+              <a href="#">
+                <%= image_tag(section[:icon], alt: "") if section[:icon].present? %>
+                <span><%= section[:name] %></span>
+                <span class="menu-arrow"></span>
+              </a>
+              <ul style="display: none">
+                <% section[:items].each do |item| %>
+                  <li>
+                    <%= link_to item[:text], item[:link], class: (item[:active] ? 'active' : '') %>
+                  </li>
+                <% end %>
+              </ul>
+            </li>
+          <% else %>
+            <li>
+              <%= link_to section[:link], class: (section[:active] ? 'active' : '') do %>
+                <span class="menu-side">
+                  <%= image_tag(section[:icon], alt: "") if section[:icon].present? %>
+                </span>
+                <span><%= section[:name] %></span>
+              <% end %>
+            </li>
+          <% end %>
+        <% end %>
+       <!-- <li class="menu-title">Main</li>
+        <li class="submenu">
+          <a href="#">
+            <span class="menu-side">
+              <%= image_tag("img/icons/menu-icon-01.svg", alt: "") %>
+            </span>
+            <span> Dashboard </span> <span class="menu-arrow"></span>
+          </a>
+          <ul style="display: none">
+            <li>
+              <a href="#" class="active">
+                Admin Dashboard
+              </a>
+            </li>
+            <li>
+              <a href="#" class="">
+                Doctor Dashboard
+              </a>
+            </li>
+            <li>
+              <a href="#" class="">
+                Patient Dashboard
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li class="submenu">
+          <a href="#">
+            <span class="menu-side">
+              <%= image_tag("img/icons/menu-icon-02.svg", alt: "") %>
+            </span>
+            <span> Doctors </span> <span class="menu-arrow"></span>
+          </a>
+          <ul style="display: none">
+            <li>
+              <a href="#" class="active">
+                Doctor List
+              </a>
+            </li>
+            <li>
+              <a href="#" class="">
+                Add Doctor
+              </a>
+            </li>
+            <li>
+              <a href="#" class="">
+                Edit Doctor
+              </a>
+            </li>
+            <li>
+              <a href="#" class="">
+                Doctor Profile
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li class="submenu">
+          <a href="#">
+            <span class="menu-side">
+              <%= image_tag("img/icons/menu-icon-03.svg", alt: "") %>
+            </span>
+            <span> Patients </span> <span class="menu-arrow"></span>
+          </a>
+          <ul style="display: none">
+            <li>
+              <a href="#" class="">
+                Patients List
+              </a>
+            </li>
+            <li>
+              <a href="#" class="">
+                Add Patients
+              </a>
+            </li>
+            <li>
+              <a href="#" class="">
+                Edit Patients
+              </a>
+            </li>
+            <li>
+              <a href="#" class="">
+                Patients Profile
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li class="submenu">
+          <a href="#">
+            <span class="menu-side">
+              <%= image_tag("img/icons/menu-icon-08.svg", alt: "") %>
+            </span>
+            <span> Staff </span> <span class="menu-arrow"></span>
+          </a>
+          <ul style="display: none">
+            <li>
+              <a href="#" class="">
+                Staff List
+              </a>
+            </li>
+            <li>
+              <a href="#" class="">
+                Add Staff
+              </a>
+            </li>
+            <li>
+              <a href="#" class="">
+                Staff Profile
+              </a>
+            </li>
+            <li>
+              <a href="#" class="">
+                Leaves
+              </a>
+            </li>
+            <li>
+              <a href="#" class="">
+                Holidays
+              </a>
+            </li>
+            <li>
+              <a href="#" class="">
+                Attendance
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="#" class="">
+            <span class="menu-side">
+              <%= image_tag("img/icons/menu-icon-14.svg", alt: "") %>
+            </span>
+            <span>Activities</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="">
+            <span class="menu-side">
+              <%= image_tag("img/icons/menu-icon-16.svg", alt: "") %>
+            </span>
+            <span>Settings</span>
+          </a>
+        </li>--> 
+      </ul>
+    </div>
+  </div>
+</div>
